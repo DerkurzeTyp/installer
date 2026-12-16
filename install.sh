@@ -2,7 +2,7 @@
 # For a minimal Arch via eG Archinstall: it installs the needed packages, backups you own .config and then clones my config
 # To start it use bash install.sh
 
-set -euo pipefall
+set -euo pipefail
 
 PACKAGES=(
   # Needed for cloning
@@ -10,7 +10,7 @@ PACKAGES=(
   # Hyprland and desktop components including quickshell
   hyprland xdg-desktop-portal-hyprland qt6-wayland quickshell swaybg alacritty
   # Audio, Brighness and Mediabuttons
-  pipewire pipewire-pipewire-pulse wireplumber brightnessctl playerctl
+  pipewire pipewire pipewire-pulse wireplumber brightnessctl playerctl
   # Stuff for the qs-bar
   iwd iw impala bluez bluez-utils bluetui upower btop
   # Fonts
