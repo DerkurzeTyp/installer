@@ -18,7 +18,7 @@ PACKAGES=(
   # Editor
   zed
   # Miscellaneuos
-  librewolf
+  librewolf macchina
 )
 
 CONFIG="$HOME/.config"
