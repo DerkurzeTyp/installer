@@ -43,7 +43,7 @@ post_install() {
 }
 
 # If the configs already there it will automatically pull changes and update your system
-if [[ -d $CONFIG/.git && $(git -C "$CONFIG" config --get remote.origin.url) == "$REPO_URL"]]; then
+if [[ -d $CONFIG/.git && $(git -C "$CONFIG" config --get remote.origin.url) == "$REPO_URL" ]]; then
   echo ":: Repo's already existing: updating now"
   git -C "$CONFIG" pull --ff-only
   post_install
