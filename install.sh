@@ -6,7 +6,7 @@ set -euo pipefail
 
 PACKAGES=(
   # Needed for cloning
-  git base-devel
+  git base-devel github-cli
   # Hyprland and desktop components including quickshell
   hyprland xdg-desktop-portal-hyprland qt6-wayland quickshell swaybg alacritty
   # Audio, Brighness and Mediabuttons
