@@ -5,20 +5,35 @@
 set -euo pipefail
 
 PACKAGES=(
-  # Needed for cloning
+  # Git and base build tools
   git base-devel github-cli
-  # Hyprland and desktop components including quickshell
-  hyprland xdg-desktop-portal-hyprland qt6-wayland quickshell swaybg alacritty
-  # Audio, Brighness and Mediabuttons
-  pipewire pipewire pipewire-pulse wireplumber brightnessctl playerctl
-  # Stuff for the qs-bar
+
+  # Umbriel Wayland compositor and Noctalia desktop shell
+  umbriel
+
+  # Terminal and file manager
+  alacritty nautilus
+
+  # Editors and editor extensions
+  winc vis vis-lexers lua-lpeg
+
+  # Coding agent
+  opencode
+
+  # Audio, brightness and media buttons
+  pipewire pipewire-pulse wireplumber brightnessctl playerctl
+
+  # "System-level" things eG wlan, bluetooth, battery and system monitor
   iwd iw impala bluez bluez-utils bluetui upower btop
+
+  # Wayland clipboard and desktop portals
+  wl-clipboard xdg-desktop-portal xdg-desktop-portal-gtk
+
   # Fonts
-  otf-monaspace-nerd
-  # Editor
-  zed
-  # Miscellaneuos
-  librewolf macchina
+  ttf-jetbrains-mono-nerd
+
+  # Browser, system info, small CLI helpers and Spotify launcher
+  librewolf macchina less unzip spotify-launcher
 )
 
 CONFIG="$HOME/.config"
@@ -38,7 +53,7 @@ post_install() {
   [[ -e $HOME/walls || -L $HOME/walls ]] || ln -s "$CONFIG/walls" "$HOME/walls"
   # Enable bluetooth
   sudo systemctl enable --now bluetooth.service
-  echo ":: Done: You can now start hyprland by typing start-hyprland in a tty or use you favorite login-/display-manager"
+  echo ":: Done: You can now start umbriel by typing start-umbriel in a tty or use your favorite login-/display-manager"
 
 }
 
